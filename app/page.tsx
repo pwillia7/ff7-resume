@@ -38,7 +38,7 @@ export default function StatusPage() {
             limitLevel={4}
             portrait={
               <Image
-                src="https://avatars.githubusercontent.com/u/2740626?v=4&s=192"
+                src="/img/portrait.jpg"
                 alt={`Portrait of ${profile.name}`}
                 width={96}
                 height={96}
