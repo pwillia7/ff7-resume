@@ -12,7 +12,7 @@ An FF7-menu-styled resume built with Next.js 16.5 (Cache Components + Partial Pr
 | Config  | `/config`  | Window color, music, and sound effects with volumes (saved in localStorage) |
 | Save    | `/save`    | Contact                                                 |
 
-Audio is off by default. Music and sound effects each have a switch in the side panel and a volume slider on Config. Sound effects come from materia-ui's `SoundProvider`. Music is the looping file `public/music/theme.wav`, which isn't downloaded until someone turns music on. The placeholder is an original chiptune loop rendered by `python3 scripts/render_theme.py`. To change the music, replace that file with a track you have the rights to, or point `MUSIC_SRC` in `lib/music-player.ts` at another file (MP3 or OGG files are much smaller than WAV).
+Sound effects are on by default and music is off. Each has a switch in the side panel and a volume slider on Config. Sound effects come from materia-ui's `SoundProvider`. Music is the looping file `public/music/theme.wav`, which isn't downloaded until someone turns music on. The placeholder is an original chiptune loop rendered by `python3 scripts/render_theme.py`. To change the music, replace that file with a track you have the rights to, or point `MUSIC_SRC` in `lib/music-player.ts` at another file (MP3 or OGG files are much smaller than WAV).
 
 Content lives in `lib/resume.ts` and `lib/projects.ts`.
 

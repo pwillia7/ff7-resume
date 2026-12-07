@@ -37,9 +37,9 @@ function SfxVolumeSync() {
   return null
 }
 
-// Audio starts off: nobody wants menu blips or music from a resume they didn't ask for.
+// Menu sounds start on; music waits for an explicit choice.
 export function Providers({ children }: { children: React.ReactNode }) {
-  const [sfx, setSfx] = useStored<'on' | 'off'>(SOUND_KEY, 'off')
+  const [sfx, setSfx] = useStored<'on' | 'off'>(SOUND_KEY, 'on')
   const [music, setMusic] = useStored<'on' | 'off'>(MUSIC_KEY, 'off')
   const [musicVolume, setMusicVolume] = useStored<string>(MUSIC_VOLUME_KEY, '40')
 

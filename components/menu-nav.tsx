@@ -40,16 +40,32 @@ export function MenuNav() {
   const wide = useWide()
   const navRef = useRef<HTMLElement>(null)
 
-  const focusCurrent = () => {
-    const current = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]')
-    current?.focus()
+  const items = () => [...(navRef.current?.querySelectorAll<HTMLElement>('.menu-link') ?? [])]
+  const currentIndex = () => Math.max(0, items().findIndex((el) => el.hasAttribute('data-current')))
+  const outsideMenu = () => !navRef.current?.contains(document.activeElement)
+  const idle = () => {
+    const active = document.activeElement
+    return !active || active === document.body
   }
 
-  // Arrow keys and Escape with nothing focused jump to the menu, like picking up a controller.
-  useShortcut('arrowdown arrowup arrowleft arrowright', focusCurrent, {
-    when: () => !navRef.current?.contains(document.activeElement),
-    allowInInput: false,
-  })
+  const focusCurrent = () => items()[currentIndex()]?.focus()
+
+  // The hand already rests on the current page, so the first arrow press moves it, like the game.
+  const step = (by: number) => {
+    const list = items()
+    list[(currentIndex() + by + list.length) % list.length]?.focus()
+  }
+
+  useShortcut('arrowdown arrowright', () => step(1), { when: () => outsideMenu() && idle(), allowInInput: false })
+  useShortcut('arrowup arrowleft', () => step(-1), { when: () => outsideMenu() && idle(), allowInInput: false })
+  useShortcut(
+    'enter',
+    () => {
+      play('confirm')
+      focusCurrent()
+    },
+    { when: idle, allowInInput: false },
+  )
   useShortcut('escape', () => {
     focusCurrent()
     play('cancel')
