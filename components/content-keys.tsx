@@ -121,7 +121,10 @@ function tooFar(
 }
 
 function focusMenu() {
-  document.querySelector<HTMLElement>(".menu-link[data-current]")?.focus();
+  (
+    document.querySelector<HTMLElement>(".menu-link[data-current]") ??
+    document.querySelector<HTMLElement>(".menu-link")
+  )?.focus();
 }
 
 /**

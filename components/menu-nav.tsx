@@ -40,7 +40,9 @@ function scrollContent(by: number) {
 }
 
 export function MenuNav() {
-  const pathname = usePathname();
+  // A background revalidation of the home page renders it as "/index".
+  const raw = usePathname();
+  const pathname = raw === "/index" ? "/" : raw;
   const { play } = useSound();
   const wide = useWide();
   const navRef = useRef<HTMLElement>(null);
