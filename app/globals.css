@@ -300,13 +300,21 @@ a:hover {
   flex: 1;
 }
 
-.status-role .mako-stat-row + .mako-stat-row,
-.hero-stats {
-  margin-top: 6px;
+.status-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.status-summary {
-  grid-column: 1 / -1;
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 4px 48px;
+}
+
+.hero-stats .mako-stat-row {
+  justify-content: flex-start;
+  gap: 16px;
 }
 
 .status-title {
@@ -319,17 +327,36 @@ a:hover {
 
 /* ---------- Status ---------- */
 
+.typed-dialog {
+  display: grid;
+}
+
+.typed-dialog > * {
+  grid-area: 1 / 1;
+}
+
+.typed-dialog-sizer {
+  visibility: hidden;
+}
+
 .status-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--gap);
   align-items: stretch;
+}
+
+.status-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
 }
 
 .status-latest {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+  flex: 1;
 }
 
 .latest-head {
@@ -697,6 +724,10 @@ a:hover {
 
   .side-menu {
     padding-left: 12px;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
   }
 
   .status-grid,
