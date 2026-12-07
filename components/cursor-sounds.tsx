@@ -18,6 +18,15 @@ const CURSOR_SELECTOR = [
   ".mako-button:not(:disabled)",
 ].join(", ");
 
+// Keyboard moves also land on plain links and controls in the page, so they blip too.
+// Hover stays limited to menu-style items, or reading the journal list would chatter.
+const FOCUS_SELECTOR = [
+  CURSOR_SELECTOR,
+  "#content a[href]",
+  ".mako-switch",
+  '#content input[type="range"]',
+].join(", ");
+
 // How recently a key must have been pressed for a focus move to count as the person's.
 const USER_WINDOW_MS = 250;
 
@@ -34,8 +43,10 @@ export function CursorSounds() {
     let focused: Element | null = null;
     let hovered: Element | null = null;
 
-    const cursorTarget = (target: EventTarget | null) =>
-      target instanceof Element ? target.closest(CURSOR_SELECTOR) : null;
+    const cursorTarget = (
+      target: EventTarget | null,
+      selector = CURSOR_SELECTOR,
+    ) => (target instanceof Element ? target.closest(selector) : null);
 
     const onKey = () => {
       lastKey = performance.now();
@@ -43,7 +54,7 @@ export function CursorSounds() {
     // Focus moved by a key press the person just made (Tab, arrows), not focus the
     // browser restored when the tab came back.
     const onFocus = (event: FocusEvent) => {
-      const target = cursorTarget(event.target);
+      const target = cursorTarget(event.target, FOCUS_SELECTOR);
       if (!target || target === focused) return;
       focused = target;
       if (

@@ -20,7 +20,15 @@ export default function ConfigPage() {
         <dl className="controls">
           <div>
             <dt>↑ ↓</dt>
-            <dd>Move the cursor</dd>
+            <dd>Move through the menu</dd>
+          </div>
+          <div>
+            <dt>← →</dt>
+            <dd>Into the page and back</dd>
+          </div>
+          <div>
+            <dt>Arrows</dt>
+            <dd>Move between items, or scroll</dd>
           </div>
           <div>
             <dt>Enter</dt>

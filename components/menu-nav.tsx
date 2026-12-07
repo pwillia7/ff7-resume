@@ -6,6 +6,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import { Toolbar, ToolbarLink } from "@ui-sdk/react/toolbar";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { useSound } from "@bruceblay/materia-ui";
+import { ContentKeys } from "@/components/content-keys";
 
 export const MENU = [
   { href: "/", label: "Status", hint: "Summary" },
@@ -95,6 +96,7 @@ export function MenuNav() {
 
   return (
     <nav aria-label="Main menu" className="menu-nav" ref={navRef}>
+      <ContentKeys wide={wide} />
       <Toolbar
         aria-label="Main menu"
         orientation={wide ? "vertical" : "horizontal"}

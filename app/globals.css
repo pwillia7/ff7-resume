@@ -418,6 +418,48 @@ a:hover {
   scroll-margin-top: 16px;
 }
 
+/* The game's pointing hand marks the cursor on page links too, not just in the menu. */
+.shell-main a[href]:not(.mako-list-item):focus-visible {
+  position: relative;
+  outline: none;
+}
+
+.shell-main a[href]:not(.mako-list-item):focus-visible::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -40px;
+  z-index: 4;
+  width: 44px;
+  height: 28px;
+  margin-top: -14px;
+  background: var(--mako-cursor-url) no-repeat center / contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 3px 1px #000000d9);
+  pointer-events: none;
+  animation: 0.8s steps(2, end) infinite mako-cursor-bob;
+}
+
+/* While the cursor is in the page, the menu hand stays put but dims, as in the game. */
+.shell:has(.shell-main :focus-visible) .menu-link[data-current]::before {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-main a[href]:focus-visible::before {
+    animation: none;
+  }
+}
+
+/* Keep the cursor clear of the sticky page title when it scrolls an item into view. */
+@media (min-width: 901px) {
+  .shell-main :focus,
+  .job {
+    scroll-margin-top: calc(var(--title-h) + var(--gap) * 2);
+    scroll-margin-bottom: var(--gap);
+  }
+}
+
 .equip-extra {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
