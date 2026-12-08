@@ -3,6 +3,7 @@ import { Suspense } from 'react'
 import '@bruceblay/materia-ui/styles.css'
 import './globals.css'
 import { Providers } from '@/components/providers'
+import { GoatCounter } from '@/components/goatcounter'
 import { AudioToggles } from '@/components/audio-toggles'
 import { MenuNav } from '@/components/menu-nav'
 import { PlayClock } from '@/components/play-clock'
@@ -91,6 +92,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             </aside>
           </div>
         </Providers>
+        <Suspense fallback={null}>
+          <GoatCounter />
+        </Suspense>
       </body>
     </html>
   )
