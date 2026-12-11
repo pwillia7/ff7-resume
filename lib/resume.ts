@@ -6,7 +6,6 @@ export const profile = {
     'Driving revenue growth, partner ecosystems, and enterprise platform adoption, and building things on the side.',
   location: 'Austin, TX',
   yearsExperience: 15,
-  email: 'REMOVED',
   links: {
     github: 'https://github.com/pwillia7',
     linkedin: 'https://www.linkedin.com/in/ptkwilliams/',

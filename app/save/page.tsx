@@ -11,7 +11,6 @@ export const metadata: Metadata = {
 }
 
 const slots: { label: string; value: string; href: string; kind: MateriaKind }[] = [
-  { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, kind: 'magic' },
   { label: 'LinkedIn', value: 'in/ptkwilliams', href: profile.links.linkedin, kind: 'command' },
   { label: 'GitHub', value: 'pwillia7', href: profile.links.github, kind: 'support' },
   { label: 'Blog', value: 'reticulated.net', href: profile.links.blog, kind: 'summon' },
